@@ -171,6 +171,17 @@
                     </v-icon>{{ t('admin.imports.button.importAllBooks') }}
                 </v-btn>
             </template>
+            <v-text-field
+                v-model="search"
+                class="imports-search ml-auto"
+                density="compact"
+                variant="outlined"
+                hide-details
+                clearable
+                :placeholder="t('admin.imports.label.searchPlaceholder')"
+                prepend-inner-icon="mdi-magnify"
+                @update:model-value="onSearchChanged"
+            />
         </v-card-actions>
         <v-card-text>
             <div v-if="selected.length == 0">
@@ -200,7 +211,6 @@
             class="elevation-1 text-body-2"
             show-select
             item-value="hash"
-            :search="search"
             :headers="headers"
             :items="items"
             :items-length="total"
@@ -759,6 +769,19 @@ const onFilterChange = () => {
     getDataFromApi();
 };
 
+let searchTimer = null;
+const onSearchChanged = () => {
+    if (searchTimer) clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+        options.value.page = 1;
+        getDataFromApi();
+    }, 300);
+};
+
+onUnmounted(() => {
+    if (searchTimer) clearTimeout(searchTimer);
+});
+
 const getDataFromApi = () => {
     loading.value = true;
     const { page, itemsPerPage, sortBy } = options.value;
@@ -772,6 +795,7 @@ const getDataFromApi = () => {
     data.append('sort', sortKey);
     data.append('desc', sortOrder);
     if (itemsPerPage != undefined) data.append('num', itemsPerPage);
+    if (search.value) data.append('q', search.value);
 
     $backend('/admin/scan/list?' + data.toString())
         .then((rsp) => {
@@ -1064,6 +1088,12 @@ useHead(() => ({
     flex-wrap: wrap;
     gap: 8px;
     align-items: center;
+}
+
+.imports-search {
+    min-width: 200px;
+    max-width: 340px;
+    flex: 1 1 220px;
 }
 
 .summary-path,

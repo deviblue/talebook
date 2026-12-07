@@ -795,6 +795,7 @@
       },
       "label": {
         "deleteAfterImport": "Delete source files after import",
+        "searchPlaceholder": "Search file name, title, author or path",
         "status": "Status",
         "path": "Path",
         "scanInfo": "Scan Info",

@@ -324,7 +324,8 @@ class ScanList(BaseHandler):
         sort = self.get_argument("sort", "create_time")
         desc = self.get_argument("desc", "true")
         filter = self.get_argument("filter", "all")
-        logging.debug("num=%s, page=%d, sort=%s, desc=%s" % (num, page, sort, desc))
+        q = self.get_argument("q", "").strip()
+        logging.debug("num=%s, page=%d, sort=%s, desc=%s, q=%s" % (num, page, sort, desc, q))
 
         # get order by query args
         order = {
@@ -345,6 +346,16 @@ class ScanList(BaseHandler):
             query = query.filter(ScanFile.status.in_(done_status))
         elif filter == "failed":
             query = query.filter(ScanFile.status.in_(failed_status))
+        if q:
+            like = "%" + q + "%"
+            query = query.filter(
+                sqlalchemy.or_(
+                    ScanFile.name.like(like),
+                    ScanFile.path.like(like),
+                    ScanFile.title.like(like),
+                    ScanFile.author.like(like),
+                )
+            )
         total = query.count()
 
         # 当 num 为 None 时，显示全部数据，不分页

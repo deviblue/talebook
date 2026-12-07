@@ -815,6 +815,7 @@
       },
       "label": {
         "deleteAfterImport": "导入后删除源文件",
+        "searchPlaceholder": "搜索文件名、书名、作者或路径",
         "status": "状态",
         "path": "路径",
         "scanInfo": "扫描信息",
