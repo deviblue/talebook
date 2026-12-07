@@ -105,7 +105,8 @@ export default defineNuxtConfig({
                 },
             ],
             link: [
-                { rel: 'shortcut icon', type: 'image/x-icon', href: withBasePath('/logo/favicon.ico', basePath) }
+                { rel: 'shortcut icon', type: 'image/x-icon', href: withBasePath('/logo/favicon.ico', basePath) },
+                { rel: 'stylesheet', href: withBasePath('/site-font.css', basePath) }
             ],
             script: [
                 { type: 'module', src: withBasePath('/readest/legacy-worker-cleanup.js', basePath) }

@@ -1,0 +1,14 @@
+@font-face {
+  font-family: "SiteFont";
+  src: url("fonts/site.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+html,
+body,
+.v-application,
+.v-application * {
+  font-family: "SiteFont", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif !important;
+}

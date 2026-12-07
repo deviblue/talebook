@@ -31,10 +31,10 @@ export interface BuiltinThemePalette {
     chipPadding: string
 }
 
-const systemFont = 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif';
-const sansFont = 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif';
+const systemFont = '"SiteFont", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif';
+const sansFont = '"SiteFont", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif';
 const serifFont = 'Georgia, "Songti SC", "Noto Serif SC", serif';
-const minimalFont = 'Verdana, Geneva, sans-serif';
+const minimalFont = '"SiteFont", Verdana, Geneva, sans-serif';
 
 const overlayThemePalettes: Record<BuiltinThemeName, Record<BuiltinThemeMode, BuiltinThemePalette>> = {
     'light-gray': {
@@ -56,7 +56,7 @@ const overlayThemePalettes: Record<BuiltinThemeName, Record<BuiltinThemeMode, Bu
             fieldRadius: '7px',
             fieldBackground: '#2b2f33',
             fieldText: '#f3f4f6',
-            fontFamily: `Poppins, Roboto, "Noto Sans SC", ${systemFont}`,
+            fontFamily: systemFont,
             fontSize: '13px',
             titleFontSize: '16px',
             cardPadding: '12px 18px 18px',
@@ -82,7 +82,7 @@ const overlayThemePalettes: Record<BuiltinThemeName, Record<BuiltinThemeMode, Bu
             fieldRadius: '7px',
             fieldBackground: '#ffffff',
             fieldText: '#2b2f33',
-            fontFamily: `Poppins, Roboto, "Noto Sans SC", ${systemFont}`,
+            fontFamily: systemFont,
             fontSize: '13px',
             titleFontSize: '16px',
             cardPadding: '12px 18px 18px',
